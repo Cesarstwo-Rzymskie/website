@@ -83,3 +83,5 @@ export const playerStats = pgTable("player_stats", {
     updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow()
         .$onUpdate(() => new Date())
 });
+
+export * from "./auth-schema";
