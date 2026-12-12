@@ -10,7 +10,7 @@ function PlayerDataGridElement(
             <div className="w-auto border-b border-neutral-400 p-1">
                 <h3 className="text-2xl font-bold">{title}</h3>
             </div>
-            <div className={`p-4 ${containerClsName}`}>
+            <div className={`p-2 sm:p-4 ${containerClsName}`}>
                 {children}
             </div>
         </div>
@@ -19,9 +19,9 @@ function PlayerDataGridElement(
 
 function PlayerDataTableRow({ keyval, value }: { keyval: string, value: string }) {
     return (
-        <tr>
-            <td className="font-bold">{keyval}</td>
-            <td>{value}</td>
+        <tr className="max-w-full">
+            <td className="min-w-1/2 font-bold text-nowrap truncate">{keyval}</td>
+            <td className="min-w-1/2 truncate">{value}</td>
         </tr>
     )
 }
@@ -45,9 +45,9 @@ export default async function Dashboard() {
         <main className="mx-auto min-w-2/3 max-w-3xl">
             <div className="flex flex-col p-4">
                 <h1 className="text-6xl font-bold">Witaj, {user.name}</h1>
-                <div className="grid grid-cols-1 md:grid-cols-2 grid-flow-row gap-4 p-4">
-                    <PlayerDataGridElement title="Twoje Dane" containerClsName="flex flex-row">
-                        <table className="table-auto w-full">
+                <div className="grid grid-cols-1 2xl:grid-cols-2 grid-flow-row gap-4 p-4">
+                    <PlayerDataGridElement title="Twoje Dane" containerClsName="flex flex-col sm:flex-row items-center justify-center">
+                        <table className="table-fixed w-full">
                             <tbody>
                                 <PlayerDataTableRow keyval="Nick" value={user.name}/>
                                 <PlayerDataTableRow keyval="E-mail" value={user.email}/>
