@@ -1,13 +1,16 @@
+import ProfilePicture from "@/components/ProfilePicture";
 import { requireSession } from "@/lib/auth";
 import { ReactNode } from "react";
 
-function PlayerDataGridElement({ title, className, children }: { title: string, className?: string, children?: ReactNode }) {
+function PlayerDataGridElement(
+    { title, className, containerClsName, children }: { title: string, className?: string, containerClsName?: string, children?: ReactNode }
+) {
     return (
         <div className={`border border-neutral-600 rounded-md min-h-10 p-2 ${className}`}>
             <div className="w-auto border-b border-neutral-400 p-1">
                 <h3 className="text-2xl font-bold">{title}</h3>
             </div>
-            <div className="p-4">
+            <div className={`p-4 ${containerClsName}`}>
                 {children}
             </div>
         </div>
@@ -43,8 +46,8 @@ export default async function Dashboard() {
             <div className="flex flex-col p-4">
                 <h1 className="text-6xl font-bold">Witaj, {user.name}</h1>
                 <div className="grid grid-cols-1 md:grid-cols-2 grid-flow-row gap-4 p-4">
-                    <PlayerDataGridElement title="Twoje Dane" className="md:col-span-2">
-                        <table className="table-auto min-w-full">
+                    <PlayerDataGridElement title="Twoje Dane" containerClsName="flex flex-row">
+                        <table className="table-auto w-full">
                             <tbody>
                                 <PlayerDataTableRow keyval="Nick" value={user.name}/>
                                 <PlayerDataTableRow keyval="E-mail" value={user.email}/>
@@ -52,9 +55,9 @@ export default async function Dashboard() {
                                 <PlayerDataTableRow keyval="Ostatnia aktualizacja" value={updateDate}/>
                             </tbody>
                         </table>
+                        <ProfilePicture url={user.image} size={128}/>
                     </PlayerDataGridElement>
                     <PlayerDataGridElement title="Dane gry">
-
                     </PlayerDataGridElement>
                 </div>
             </div>

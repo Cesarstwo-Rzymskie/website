@@ -9,6 +9,11 @@ const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: false,
   },
+  images: {
+    remotePatterns: [
+      new URL("https://cdn.discordapp.com/avatars/*/**")
+    ]
+  },
   turbopack: {
     rules: {
       "*.css": {
